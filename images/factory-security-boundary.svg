@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="sec-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C24E2A"/>
+    </marker>
+    <marker id="sec-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="sec-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <rect width="860" height="440" fill="#FFFFFF" rx="10"/>
+
+  <!-- Header -->
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#14191C">Stateless Trust &amp; Credential Boundary: Zero Database, Zero LLM Keys in Sandboxes</text>
+  <text x="20" y="45" font-size="10.5" fill="#526066">All long-lived secrets stay in Gateway Fly Secrets; sandboxes receive only time-bounded, HMAC-signed, 1:1 repo-scoped capabilities</text>
+
+  <!-- Trust Zone 1: Trusted Gateway -->
+  <rect x="20" y="64" width="350" height="352" rx="10" fill="#FDF2EE" stroke="#C24E2A" stroke-width="1.6"/>
+  <text x="36" y="88" font-size="12.5" font-weight="700" fill="#7D2A12">Trusted Zone · factory-gateway</text>
+  <rect x="252" y="74" width="104" height="18" rx="4" fill="#FDE6DC" stroke="#D97B59" stroke-width="0.9"/>
+  <text x="260" y="86.5" font-size="8.6" font-weight="700" fill="#9E3B1D">FLY SECRETS ONLY</text>
+
+  <!-- Secrets box inside Gateway -->
+  <rect x="36" y="102" width="318" height="118" rx="7" fill="#FFFFFF" stroke="#D97B59" stroke-width="1.2"/>
+  <text x="48" y="121" font-size="10.5" font-weight="700" fill="#7D2A12">Long-lived Secrets (never leave gateway)</text>
+  <text x="48" y="139" font-size="9.8" fill="#5E3528">• GITHUB_APP_PRIVATE_KEY &amp; WEBHOOK_SECRET</text>
+  <text x="48" y="155" font-size="9.8" fill="#5E3528">• FACTORY_SIGNING_SECRET (HMAC master key)</text>
+  <text x="48" y="171" font-size="9.8" fill="#5E3528">• FLY_API_TOKEN (scoped only to factory-sandbox)</text>
+  <text x="48" y="187" font-size="9.8" fill="#5E3528">• OPENROUTER_API_KEY (spend-capped)</text>
+  <text x="48" y="203" font-size="9.5" fill="#7A4B3C">• No SQLite · No Fly Volume · Safe to suspend/redeploy</text>
+
+  <!-- Stateless Crypto Derivation box -->
+  <rect x="36" y="232" width="318" height="168" rx="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="48" y="251" font-size="10.5" font-weight="700" fill="#0F4F40">Stateless Capability Derivation (Zero DB)</text>
+  <text x="48" y="270" font-size="9.6" font-weight="600" fill="#14191C">1. FACTORY_NONCE (signed capability token)</text>
+  <text x="58" y="285" font-size="9" fill="#526066">base64url({ sid, user, "owner/repo", installId, exp })</text>
+  <text x="58" y="298" font-size="9" fill="#0F766E">+ "." + HMAC_SHA256(FACTORY_SIGNING_SECRET)</text>
+
+  <text x="48" y="321" font-size="9.6" font-weight="600" fill="#14191C">2. OPENCODE_SERVER_PASSWORD (recomputable)</text>
+  <text x="58" y="336" font-size="9" fill="#0F766E">HMAC_SHA256(FACTORY_SIGNING_SECRET, "pw:" + sid)</text>
+  <text x="58" y="349" font-size="9" fill="#526066">Only non-secret `sid` lives in Fly Machine metadata.</text>
+
+  <text x="48" y="372" font-size="9.6" font-weight="600" fill="#14191C">3. Default-Branch Auth Invariant</text>
+  <text x="58" y="387" font-size="9" fill="#526066">.github/factory.yml always read from ref=default_branch</text>
+
+  <!-- Boundary divider -->
+  <line x1="430" y1="64" x2="430" y2="416" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <rect x="382" y="192" width="96" height="44" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.1"/>
+  <text x="430" y="211" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">6PN PRIVATE</text>
+  <text x="430" y="225" text-anchor="middle" font-size="8.8" fill="#64748B">TRUST BOUNDARY</text>
+
+  <!-- Trust Zone 2: Untrusted Sandbox -->
+  <rect x="490" y="64" width="350" height="224" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="506" y="88" font-size="12.5" font-weight="700" fill="#1E3A5F">Untrusted Zone · factory-sandbox</text>
+  <rect x="724" y="74" width="102" height="18" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+  <text x="734" y="86.5" font-size="8.6" font-weight="700" fill="#1E3A5F">NO PUBLIC IP</text>
+
+  <rect x="506" y="102" width="318" height="170" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="518" y="121" font-size="10.5" font-weight="700" fill="#1E3A5F">What an Agent / Prompt Injection Can See</text>
+  <text x="518" y="140" font-size="9.6" fill="#334155">✓ Single repo clone: /work/owner/repo/&lt;issue&gt;</text>
+  <text x="518" y="157" font-size="9.6" fill="#334155">✓ FACTORY_NONCE (valid only over 6PN, 8h cap)</text>
+  <text x="518" y="174" font-size="9.6" fill="#334155">✓ 1h git token (1 repo, contents:write, no workflows)</text>
+  <line x1="518" y1="186" x2="810" y2="186" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="518" y="204" font-size="9.6" font-weight="600" fill="#B91C1C">✗ ZERO LLM API keys (OpenRouter / Zen)</text>
+  <text x="518" y="221" font-size="9.6" font-weight="600" fill="#B91C1C">✗ ZERO GitHub App private keys or Fly tokens</text>
+  <text x="518" y="238" font-size="9.6" font-weight="600" fill="#B91C1C">✗ Cannot call models outside ALLOWED_MODELS</text>
+  <text x="518" y="255" font-size="9.6" font-weight="600" fill="#B91C1C">✗ Cannot modify .github/workflows/* or open PRs</text>
+
+  <!-- External Providers Box -->
+  <rect x="490" y="308" width="350" height="108" rx="10" fill="#EBF7F5" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="506" y="330" font-size="12" font-weight="700" fill="#0F4F40">Upstream APIs (Called by Gateway Only)</text>
+  <text x="506" y="350" font-size="9.8" fill="#2A6356">• OpenRouter / OpenCode Zen ← gateway injects API key</text>
+  <text x="506" y="367" font-size="9.8" fill="#2A6356">• GitHub REST API ← gateway mints 1h repo token &amp; opens PRs</text>
+  <text x="506" y="384" font-size="9.8" fill="#2A6356">• Fly Machines API ← gateway boots / destroys sandboxes</text>
+  <text x="506" y="401" font-size="9.2" fill="#4B7A6E">Protected default branches + CI + human review gate every merge</text>
+
+  <!-- Arrows across boundary -->
+  <!-- Sandbox -> Gateway (/llm/* and /git-token) -->
+  <line x1="490" y1="145" x2="376" y2="145" stroke="#0F766E" stroke-width="1.6" marker-end="url(#sec-teal)"/>
+  <rect x="383" y="125" width="94" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="430" y="136" text-anchor="middle" font-size="8.8" font-weight="600" fill="#0F766E">/llm/* · /git-token</text>
+
+  <!-- Gateway -> Sandbox (prompt, prepare, verify) -->
+  <line x1="370" y1="262" x2="484" y2="262" stroke="#2563EB" stroke-width="1.6" marker-end="url(#sec-blue)"/>
+  <rect x="382" y="266" width="96" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="430" y="277" text-anchor="middle" font-size="8.8" font-weight="600" fill="#2563EB">Basic Auth (6PN)</text>
+
+  <!-- Gateway -> Upstream APIs -->
+  <line x1="370" y1="362" x2="484" y2="362" stroke="#0F766E" stroke-width="1.6" marker-end="url(#sec-teal)"/>
+  <rect x="383" y="343" width="94" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="430" y="354" text-anchor="middle" font-size="8.8" font-weight="600" fill="#0F766E">proxied + keyed</text>
+</svg>
