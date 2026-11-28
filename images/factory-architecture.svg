@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 590" width="860" height="590" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7D8C89"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C85D3B"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1C856D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B71B8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="860" height="590" fill="#FFFFFF" rx="8"/>
+
+  <!-- Title & Legend -->
+  <text x="20" y="26" font-size="13.5" font-weight="700" fill="#0C1A1E">Stateless gateway proxies both Git tokens and LLM calls; sandboxes hold zero long-lived keys</text>
+
+  <!-- Legend items -->
+  <rect x="20" y="38" width="11" height="11" rx="2.5" fill="#EFF6FF" stroke="#3B71B8" stroke-width="1.3"/>
+  <text x="37" y="47.5" font-size="10.5" fill="#4B6360">Input channels</text>
+
+  <rect x="130" y="38" width="11" height="11" rx="2.5" fill="#FFF7F4" stroke="#C85D3B" stroke-width="1.3"/>
+  <text x="147" y="47.5" font-size="10.5" fill="#4B6360">Fly.io, your org</text>
+
+  <rect x="242" y="38" width="11" height="11" rx="2.5" fill="#EDF9F5" stroke="#1C856D" stroke-width="1.3"/>
+  <text x="259" y="47.5" font-size="10.5" fill="#4B6360">Model providers</text>
+
+  <line x1="365" y1="43.5" x2="390" y2="43.5" stroke="#7D8C89" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="396" y="47.5" font-size="10.5" fill="#4B6360">Optional v2 channel</text>
+
+  <!-- ==================== TOP CHANNELS: SLACK & EMAIL ==================== -->
+  <!-- Slack -->
+  <rect x="250" y="68" width="165" height="58" rx="8" fill="#EFF6FF" stroke="#3B71B8" stroke-width="1.4"/>
+  <text x="266" y="88" font-size="12" font-weight="700" fill="#1E3A5F"># Slack</text>
+  <text x="266" y="103" font-size="10" fill="#3E5875">@factory, HTTP Events API</text>
+  <text x="266" y="116" font-size="9.5" fill="#5A728D">stateless thread metadata</text>
+
+  <!-- Email (Optional v2) -->
+  <rect x="435" y="68" width="175" height="58" rx="8" fill="#F8FAFC" stroke="#6B8EC4" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="451" y="88" font-size="12" font-weight="700" fill="#3B5372">✉ Email (optional v2)</text>
+  <text x="451" y="103" font-size="10" fill="#526982">Postmark inbound webhook</text>
+  <text x="451" y="116" font-size="9.5" fill="#687F96">stateless signed reply token</text>
+
+  <!-- ==================== LEFT: GITHUB ==================== -->
+  <rect x="20" y="175" width="165" height="128" rx="8" fill="#EFF6FF" stroke="#3B71B8" stroke-width="1.4"/>
+  <text x="36" y="198" font-size="12.5" font-weight="700" fill="#1E3A5F">GitHub</text>
+  <text x="36" y="216" font-size="10" fill="#3E5875">issues, PRs &amp; review comments</text>
+  <text x="36" y="232" font-size="10" fill="#3E5875">factory GitHub App</text>
+  <text x="36" y="248" font-size="10" fill="#3E5875">.github/factory.yml</text>
+  <text x="44" y="261" font-size="9" fill="#5A728D">(read from default branch)</text>
+  <text x="36" y="278" font-size="10" fill="#3E5875">Actions CI · branch protection</text>
+  <text x="36" y="293" font-size="9" fill="#5A728D">workflows:write disabled</text>
+
+  <!-- ==================== CENTER: FLY.IO ORG ==================== -->
+  <rect x="225" y="150" width="400" height="415" rx="12" fill="#FFFBF9" stroke="#D97B59" stroke-width="1.4"/>
+  <text x="530" y="553" font-size="11" font-weight="700" fill="#9E3B1D">Fly.io organization</text>
+
+  <!-- Gateway box -->
+  <rect x="245" y="168" width="360" height="145" rx="8" fill="#FFF4EF" stroke="#C85D3B" stroke-width="1.5"/>
+  <text x="262" y="190" font-size="12.5" font-weight="700" fill="#7D2A12">Gateway · factory-gateway</text>
+  <rect x="498" y="177" width="94" height="17" rx="4" fill="#FDE6DC" stroke="#D97B59" stroke-width="0.9"/>
+  <text x="506" y="189" font-size="8.8" font-weight="600" fill="#9E3B1D">100% STATELESS</text>
+
+  <text x="262" y="210" font-size="10" fill="#5E3528">• HTTP webhook adapters (GitHub, Slack, optional Email)</text>
+  <text x="262" y="226" font-size="10" fill="#5E3528">• Immediate 202 + :eyes: reaction; per-issue lock/queue</text>
+  <text x="262" y="242" font-size="10" fill="#5E3528">• Mints 1-hour repo tokens (/git-token) &amp; opens PRs</text>
+  <text x="262" y="258" font-size="10" fill="#5E3528">• LLM reverse proxy (/llm/*): enforces ALLOWED_MODELS</text>
+  <text x="272" y="271" font-size="9.5" fill="#7A4B3C">&amp; per-user spend caps; injects gateway-held API key</text>
+  <text x="262" y="288" font-size="10" fill="#5E3528">• Fly secrets only (no volume, no SQLite) · auto-stops idle</text>
+
+  <!-- Machines API & Fly Registry -->
+  <rect x="245" y="343" width="170" height="58" rx="8" fill="#FFFFFF" stroke="#D97B59" stroke-width="1.3"/>
+  <text x="262" y="365" font-size="11.5" font-weight="700" fill="#7D2A12">Machines API</text>
+  <text x="262" y="381" font-size="10" fill="#5E3528">create / stop on demand</text>
+  <text x="262" y="394" font-size="9.3" fill="#7A4B3C">metadata: (user, repo)</text>
+
+  <rect x="435" y="343" width="170" height="58" rx="8" fill="#FFFFFF" stroke="#D97B59" stroke-width="1.3"/>
+  <text x="452" y="365" font-size="11.5" font-weight="700" fill="#7D2A12">Fly registry</text>
+  <text x="452" y="381" font-size="10" fill="#5E3528">factory-sandbox image</text>
+  <text x="452" y="394" font-size="9.3" fill="#7A4B3C">OpenCode + toolchains</text>
+
+  <!-- Sandbox box (stacked effect for multiple sandboxes) -->
+  <rect x="253" y="439" width="360" height="96" rx="8" fill="#FFF7F4" stroke="#E5A38A" stroke-width="1"/>
+  <rect x="249" y="435" width="360" height="96" rx="8" fill="#FFF7F4" stroke="#DF8E70" stroke-width="1.1"/>
+  <rect x="245" y="431" width="360" height="96" rx="8" fill="#FFF4EF" stroke="#C85D3B" stroke-width="1.5"/>
+  <text x="262" y="452" font-size="12" font-weight="700" fill="#7D2A12">Sandbox · one per (user, repo)</text>
+  <rect x="498" y="439" width="94" height="17" rx="4" fill="#FDE6DC" stroke="#D97B59" stroke-width="0.9"/>
+  <text x="506" y="451" font-size="8.8" font-weight="600" fill="#9E3B1D">ZERO LLM KEYS</text>
+
+  <text x="262" y="471" font-size="10" fill="#5E3528">• factory-sandbox app, no public IP (6PN only)</text>
+  <text x="262" y="486" font-size="10" fill="#5E3528">• opencode serve + blobless clone /work/owner/repo/issue</text>
+  <text x="262" y="501" font-size="10" fill="#5E3528">• In-sandbox 30m idle watchdog + 8h hard cap</text>
+  <text x="262" y="516" font-size="10" fill="#5E3528">• auto_destroy on exit · auth via random FACTORY_NONCE</text>
+
+  <!-- ==================== RIGHT: MODEL PROVIDERS ==================== -->
+  <!-- OpenRouter -->
+  <rect x="675" y="175" width="165" height="96" rx="8" fill="#EDF9F5" stroke="#1C856D" stroke-width="1.4"/>
+  <text x="691" y="198" font-size="12.5" font-weight="700" fill="#0F4F40">OpenRouter</text>
+  <text x="691" y="216" font-size="10" fill="#2A6356">Free Models Router</text>
+  <text x="691" y="232" font-size="10" fill="#2A6356">Pareto Code Router</text>
+  <text x="691" y="248" font-size="10" fill="#2A6356">single gateway API key</text>
+  <text x="691" y="262" font-size="9" fill="#4B7A6E">(no management key)</text>
+
+  <!-- OpenCode Zen -->
+  <rect x="675" y="295" width="165" height="72" rx="8" fill="#EDF9F5" stroke="#1C856D" stroke-width="1.4"/>
+  <text x="691" y="318" font-size="12.5" font-weight="700" fill="#0F4F40">OpenCode Zen</text>
+  <text x="691" y="336" font-size="10" fill="#2A6356">free models (default)</text>
+  <text x="691" y="352" font-size="9.5" fill="#4B7A6E">proxied via gateway /llm/*</text>
+
+  <!-- ==================== ARROWS & LABELS ==================== -->
+  <!-- Slack <-> Gateway -->
+  <line x1="332" y1="126" x2="332" y2="168" stroke="#3B71B8" stroke-width="1.3" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="339" y="146" font-size="9" fill="#3B71B8">HTTP Events</text>
+
+  <!-- Email <-> Gateway -->
+  <line x1="522" y1="126" x2="522" y2="168" stroke="#6B8EC4" stroke-width="1.2" stroke-dasharray="4,3" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="529" y="146" font-size="9" fill="#526982">webhook / API</text>
+
+  <!-- GitHub -> Gateway (events) -->
+  <line x1="185" y1="214" x2="245" y2="214" stroke="#3B71B8" stroke-width="1.3" marker-end="url(#arr-blue)"/>
+  <text x="192" y="208" font-size="9.5" fill="#3B71B8">webhooks</text>
+
+  <!-- Gateway -> GitHub (API) -->
+  <line x1="245" y1="246" x2="185" y2="246" stroke="#3B71B8" stroke-width="1.3" marker-end="url(#arr-blue)"/>
+  <text x="196" y="261" font-size="9.5" fill="#3B71B8">REST API</text>
+
+  <!-- Sandbox -> GitHub (git, 1-hour repo token) -->
+  <path d="M 245 480 L 102 480 L 102 303" fill="none" stroke="#7D8C89" stroke-width="1.3" marker-end="url(#arr-gray)"/>
+  <text x="110" y="472" font-size="9.5" fill="#4B6360">git clone/push (1h repo token)</text>
+
+  <!-- Gateway -> Machines API -->
+  <line x1="330" y1="313" x2="330" y2="343" stroke="#C85D3B" stroke-width="1.3" marker-end="url(#arr-orange)"/>
+
+  <!-- Machines API -> Sandbox (boots) -->
+  <line x1="330" y1="401" x2="330" y2="431" stroke="#C85D3B" stroke-width="1.3" marker-end="url(#arr-orange)"/>
+  <text x="336" y="420" font-size="9.5" fill="#9E3B1D">boots</text>
+
+  <!-- Fly registry -> Sandbox (image) -->
+  <line x1="520" y1="401" x2="520" y2="431" stroke="#C85D3B" stroke-width="1.3" marker-end="url(#arr-orange)"/>
+  <text x="526" y="420" font-size="9.5" fill="#9E3B1D">image</text>
+
+  <!-- Gateway <-> Sandbox over 6PN (prompts, /git-token, /llm/*) -->
+  <line x1="425" y1="313" x2="425" y2="431" stroke="#C85D3B" stroke-width="1.4" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+  <rect x="385" y="405" width="80" height="16" rx="3" fill="#FFFBF9"/>
+  <text x="389" y="416" font-size="9" font-weight="600" fill="#9E3B1D">6PN: prompt,</text>
+  <rect x="377" y="319" width="96" height="16" rx="3" fill="#FFFBF9"/>
+  <text x="381" y="330" font-size="9" font-weight="600" fill="#9E3B1D">/git-token, /llm/*</text>
+
+  <!-- Gateway -> OpenRouter (proxied model calls) -->
+  <line x1="605" y1="222" x2="675" y2="222" stroke="#1C856D" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <text x="614" y="214" font-size="9.5" font-weight="600" fill="#0F4F40">proxied</text>
+  <text x="614" y="236" font-size="9" fill="#2A6356">model calls</text>
+
+  <!-- Gateway -> OpenCode Zen (proxied model calls) -->
+  <path d="M 605 275 L 642 275 L 642 331 L 675 331" fill="none" stroke="#1C856D" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <text x="612" y="346" font-size="9" fill="#2A6356">free tier</text>
+</svg>
